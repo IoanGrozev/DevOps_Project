@@ -7,7 +7,7 @@ client = TestClient(app)
 def test_home_page():
     response = client.get("/")
     assert response.status_code == 200
-    assert "Приложението работи!" in response.text
+    assert "Приложението работи отлично!" in response.text
 
 
 def test_api_info():
