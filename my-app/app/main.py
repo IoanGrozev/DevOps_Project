@@ -42,7 +42,7 @@ def home():
     </head>
     <body>
         <div class="card">
-            <h1>Приложението работи!</h1>
+            <h1>Приложението работи отлично!</h1>
             <p><strong>{banner}</strong></p>
         </div>
     </body>
