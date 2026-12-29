@@ -23,8 +23,19 @@ def home():
         <meta charset="UTF-8">
         <title>DevOps App v{APP_VERSION}</title>
         <style>
-            body {{ font-family: Arial, sans-serif; text-align: center; margin-top: 80px; background: #f4f6f8; }}
-            .card {{ background: white; padding: 40px; border-radius: 12px; display: inline-block; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }}
+            body {{
+                font-family: Arial, sans-serif;
+                text-align: center;
+                margin-top: 80px;
+                background: #f4f6f8;
+            }}
+            .card {{
+                background: white;
+                padding: 40px;
+                border-radius: 12px;
+                display: inline-block;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            }}
             h1 {{ color: #2563eb; }}
             p {{ font-size: 18px; color: #334155; }}
         </style>
