@@ -1,0 +1,62 @@
+name: CD - Full Test, Build & Deploy (On Merge to Main)
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Download the repo
+        uses: actions/checkout@v4
+
+      - name: Configure Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Requirements download
+        run: pip install -r my-app/requirements.txt
+
+      - name: Linting the code
+        run: flake8 my-app/app my-app/tests --max-line-length=100
+
+      - name: All types of testing
+        env:
+          PYTHONPATH: my-app
+        run: pytest my-app/tests
+
+      - name: Entering into (GHCR)
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Building and uploading of the image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./my-app
+          push: true
+          tags: |
+            ghcr.io/ioangrozev/devops_project:latest
+            ghcr.io/ioangrozev/devops_project:v-${{ github.sha }}
+
+  deploy-to-k8s:
+    needs: build-and-test
+    runs-on: self-hosted
+
+    steps:
+      - name: Download the code
+        uses: actions/checkout@v4
+
+      - name: RollUpdating of mashines in Minikube (Zero-Downtime)
+        run: |
+          kubectl apply -f my-app/deploy/start.yaml
+          kubectl rollout restart deployment/web-app
+          kubectl rollout status deployment/web-app
